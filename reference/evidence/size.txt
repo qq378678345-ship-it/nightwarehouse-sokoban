@@ -1,0 +1,9 @@
+
+> nightwarehouse-sokoban@1.0.0 size
+> node scripts/size-budget.mjs
+
+index-Di6LApGZ.js                raw   29219 B   gzip  11029 B  [js]
+index-ZS1ibZ_K.css               raw   11370 B   gzip   3425 B  [css]
+index.html                       raw    8907 B   gzip   3073 B
+JS gzip = 11029 B（预算 61440 B）· CSS gzip = 3425 B（预算 16384 B）· HTML gzip = 3073 B
+PASS 体积在预算内

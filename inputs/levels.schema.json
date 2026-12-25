@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/qq378678345-ship-it/nightwarehouse-sokoban/blob/main/inputs/levels.schema.json",
+  "title": "夜仓 Sokoban Expert · levels.json",
+  "description": "12 个原创关卡的声明式定义。每关的 optimal_steps / optimal_pushes / solution / solver 由 reference/tools/solver.mjs 生成并由 --verify 校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "title", "levels"],
+  "properties": {
+    "version": { "const": 1 },
+    "title": { "const": "夜仓 Sokoban Expert" },
+    "levels": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "family", "width", "height", "boxCount", "optimal_steps", "optimal_pushes", "solution", "solver", "tip", "map"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^L(0[1-9]|1[0-2])$" },
+          "name": { "type": "string", "minLength": 2, "maxLength": 12 },
+          "family": { "enum": ["classic", "ice", "conveyor", "mixed"] },
+          "width": { "type": "integer", "minimum": 6, "maximum": 10 },
+          "height": { "type": "integer", "minimum": 6, "maximum": 10 },
+          "boxCount": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "optimal_steps": { "type": "integer", "minimum": 1, "maximum": 500 },
+          "optimal_pushes": { "type": "integer", "minimum": 1, "maximum": 500 },
+          "solution": {
+            "type": "array",
+            "minLength": 1,
+            "items": { "enum": ["U", "D", "L", "R"] }
+          },
+          "solver": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["algorithm", "explored", "pruned"],
+            "properties": {
+              "algorithm": { "const": "BFS+deadlock-prune" },
+              "explored": { "type": "integer", "minimum": 1 },
+              "pruned": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "tip": { "type": "string", "minLength": 4 },
+          "map": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "minLength": 6,
+              "maxLength": 10,
+              "pattern": "^[#.G~^v<>@B]+$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

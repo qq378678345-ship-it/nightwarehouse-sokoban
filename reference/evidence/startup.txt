@@ -1,0 +1,3 @@
+time-to-interactive(ms) runs=677,262,247 median=262 pageReadyAt=267.3ms threshold=1500ms
+consoleErrors=0 pageErrors=0 failedRequests=0
+PASS 首屏可交互 <1500ms，标题/指标/画布/文本均正常，零 console error / pageerror / 失败请求

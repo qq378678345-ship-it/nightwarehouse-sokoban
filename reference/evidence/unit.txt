@@ -1,0 +1,21 @@
+
+ RUN  v2.1.9 C:/Users/Lumia/WorkBuddy/2026-12-25-14-08-28/deliverables/sokoban/reference
+
+ ✓ tests/progress.test.ts (10 tests) 22ms
+ ✓ tests/deadlock.test.ts (20 tests) 29ms
+ ✓ tests/contrast.test.ts (9 tests) 25ms
+ ✓ tests/input.test.ts (10 tests) 15ms
+ ✓ tests/history.test.ts (9 tests) 24ms
+ ✓ tests/layout.test.ts (9 tests) 46ms
+ ✓ tests/levels.test.ts (11 tests) 65ms
+ ✓ tests/rules.test.ts (45 tests) 109ms
+ ✓ tests/tiles.test.ts (10 tests) 165ms
+ ✓ tests/solver.test.ts (6 tests) 4373ms
+   ✓ 独立求解器 tools/solver.mjs > --verify：退出码 0，12/12 关 MATCH，声明最优 = 求解器最优 = 解序列回放长度 2514ms
+   ✓ 独立求解器 tools/solver.mjs > --verify --json：机器可读输出包含每关扩展/剪枝/耗时，solution 与 levels.json 完全相同 1462ms
+
+ Test Files  10 passed (10)
+      Tests  139 passed (139)
+   Start at  00:17:07
+   Duration  6.03s (transform 1.85s, setup 0ms, collect 3.72s, tests 4.87s, environment 5ms, prepare 6.31s)
+

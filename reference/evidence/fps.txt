@@ -1,0 +1,5 @@
+[input-to-next-frame] n=240 min=7.80ms p50=9.00ms p95=9.50ms max=79.90ms  (阈值 p95 ≤ 33ms)
+[步数核对] warmSteps=10 finalSteps=250 expected=250 pushes=0
+[持续帧率 · 死锁脉冲动画] deadlocks=1 frames=180 mean=8.42ms p50=8.30ms p95=8.60ms max=25.00ms avgFps=118.7 (下限 55 fps)
+console/page errors = 0
+PASS 输入延迟 p95 ≤ 33ms，持续帧率 ≥ 55fps，交替按键 250 步全部计入且推箱 0

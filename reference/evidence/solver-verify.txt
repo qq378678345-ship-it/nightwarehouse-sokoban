@@ -1,0 +1,15 @@
+L01 classic   5 步 (推箱 2) | 声明  5 | 扩展     24 剪枝     0 |    3ms | MATCH | DRURD
+L02 classic   9 步 (推箱 4) | 声明  9 | 扩展    539 剪枝    18 |   10ms | MATCH | LUUDDRRUU
+L03 classic  13 步 (推箱 6) | 声明 13 | 扩展   6769 剪枝   208 |   54ms | MATCH | DRRULUUDDLLUU
+L04 ice       5 步 (推箱 2) | 声明  5 | 扩展     34 剪枝     1 |    0ms | MATCH | RDLDR
+L05 ice      14 步 (推箱 2) | 声明 14 | 扩展     98 剪枝     6 |    1ms | MATCH | RRRDLULLURDLDR
+L06 ice      13 步 (推箱 3) | 声明 13 | 扩展   1932 剪枝    17 |   14ms | MATCH | DRURRRRDDLDDL
+L07 ice      22 步 (推箱 9) | 声明 22 | 扩展   3262 剪枝    65 |   15ms | MATCH | DDLDLDRRRDRULULUUURRRR
+L08 conveyor 15 步 (推箱 6) | 声明 15 | 扩展   1381 剪枝    50 |    7ms | MATCH | DDLDRRRDLLLDRRR
+L09 conveyor 54 步 (推箱 25) | 声明 54 | 扩展 216004 剪枝  6180 |  784ms | MATCH | RRRDRRDDDDRDLLUULLLLUURRRRURDDDDRDLLLLULDULURRRRURDDDD
+L10 conveyor 17 步 (推箱 9) | 声明 17 | 扩展   1607 剪枝    25 |    6ms | MATCH | RRRDLLULDDDDRRURD
+L11 mixed    10 步 (推箱 4) | 声明 10 | 扩展    268 剪枝     3 |    1ms | MATCH | RRDLLDDRRR
+L12 mixed    15 步 (推箱 3) | 声明 15 | 扩展   2043 剪枝    38 |    9ms | MATCH | DRRDLLDDDRUURRD
+
+验证结果：12/12 关 MATCH（声明 optimal_steps ↔ 求解器最优 ↔ 解序列回放一致），总耗时 911ms
+PASS 全部关卡有解、最短步数正确、解序列可回放

@@ -1,0 +1,9 @@
+node_modules/
+reference/test-results/
+reference/playwright-report/
+reference/blob-report/
+*.tsbuildinfo
+.DS_Store
+.bg.mjs
+reference/scripts/.tiles.mjs
+reference/scripts/.bg.mjs

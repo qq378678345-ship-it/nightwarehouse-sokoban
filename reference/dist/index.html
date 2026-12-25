@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-ready="0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="topic-id" content="NightWarehouse-Sokoban-Expert-v1" />
+    <meta name="description" content="夜仓 Sokoban Expert：带冰面滑行、单向传送带、撤销重做、死锁提示与独立求解器验证的推箱子（12 关，Canvas2D，零运行时依赖）。" />
+    <title>夜仓 Sokoban Expert · 推箱子专家</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23162036'/%3E%3Crect x='7' y='7' width='18' height='18' rx='3' fill='%23d98a3f' stroke='%23ffe08a' stroke-width='2'/%3E%3Cpath d='M11 11l10 10M21 11L11 21' stroke='%237a4216' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-Di6LApGZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ZS1ibZ_K.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#board">跳到棋盘</a>
+
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="#1d2a44" />
+            <rect x="6" y="6" width="20" height="20" rx="3" fill="#d98a3f" stroke="#ffe08a" stroke-width="2" />
+            <path d="M10 10l12 12M22 10L10 22" stroke="#7a4216" stroke-width="2" />
+          </svg>
+        </span>
+        <div>
+          <h1>夜仓 Sokoban Expert</h1>
+          <p class="sub">NIGHT WAREHOUSE · 冰面滑行 / 单向传送带 / 撤销重做 / 死锁提示 / 12 关求解器验证</p>
+        </div>
+      </div>
+      <span class="topic-pill" data-testid="topic-id">NightWarehouse-Sokoban-Expert-v1</span>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-labelledby="level-title">
+        <div class="stage-head">
+          <div class="title-row">
+            <h2 id="level-title" data-testid="level-title">加载中…</h2>
+            <span class="family-badge" id="level-family" data-testid="level-family"></span>
+            <span class="size-badge" id="level-size" data-testid="level-size"></span>
+          </div>
+          <p class="tip" id="level-tip" data-testid="level-tip"></p>
+        </div>
+
+        <div class="hud" role="group" aria-label="本关实时数据">
+          <div class="stat stat-primary">
+            <span class="stat-k">步数</span>
+            <strong class="stat-v" id="hud-steps" data-testid="hud-steps">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-k">最优步数</span>
+            <strong class="stat-v" id="hud-optimal" data-testid="hud-optimal">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-k">推箱</span>
+            <strong class="stat-v" id="hud-pushes" data-testid="hud-pushes">0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-k">箱子入位</span>
+            <strong class="stat-v" id="hud-boxes" data-testid="hud-boxes">0/0</strong>
+          </div>
+          <div class="stat stat-dead">
+            <span class="stat-k">死锁提示</span>
+            <strong class="stat-v" id="hud-deadlocks" data-testid="hud-deadlocks">0</strong>
+          </div>
+        </div>
+
+        <div class="deadlock-banner" id="deadlock-banner" data-testid="deadlock-banner" role="status" aria-live="polite" hidden>
+          <span class="deadlock-icon" aria-hidden="true">!</span>
+          <div>
+            <strong id="deadlock-title">死锁提示</strong>
+            <p id="deadlock-text" data-testid="deadlock-text"></p>
+            <p class="deadlock-sub">只是提示，不会锁死操作：可以按 <kbd>Z</kbd> 撤销，或继续操作 / 重开本关。</p>
+          </div>
+        </div>
+
+        <div class="board-frame" id="board-frame">
+          <canvas id="board" data-testid="board" tabindex="0" role="application" aria-label="推箱子棋盘，使用方向键或 WASD 移动，Z 撤销，Y 重做，R 重开"></canvas>
+        </div>
+        <p class="sr-only" id="sr-summary" aria-live="polite"></p>
+
+        <section class="win-panel" id="win-panel" data-testid="win-panel" aria-labelledby="win-title" hidden>
+          <div class="win-main">
+            <p class="win-stars" id="win-stars" data-testid="win-stars">★★★</p>
+            <div>
+              <h3 id="win-title" data-testid="win-title">通关！</h3>
+              <p id="win-detail" data-testid="win-detail"></p>
+            </div>
+            <div class="win-actions">
+              <button type="button" class="btn btn-amber" id="btn-replay-win" data-testid="btn-replay-win">再玩一次</button>
+              <button type="button" class="btn" id="btn-next-win" data-testid="btn-next-win">下一关 →</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="controls">
+          <div class="dpad" role="group" aria-label="方向键（点击或触屏滑动）">
+            <button type="button" class="btn dpad-btn dpad-u" data-dir="U" data-testid="dpad-U" aria-label="向上移动">↑</button>
+            <button type="button" class="btn dpad-btn dpad-l" data-dir="L" data-testid="dpad-L" aria-label="向左移动">←</button>
+            <button type="button" class="btn dpad-btn dpad-d" data-dir="D" data-testid="dpad-D" aria-label="向下移动">↓</button>
+            <button type="button" class="btn dpad-btn dpad-r" data-dir="R" data-testid="dpad-R" aria-label="向右移动">→</button>
+          </div>
+          <div class="actions" role="group" aria-label="历史与重开">
+            <button type="button" class="btn btn-history" id="btn-undo" data-testid="btn-undo" aria-label="撤销上一步（Z）" disabled>↶ 撤销</button>
+            <button type="button" class="btn btn-history" id="btn-redo" data-testid="btn-redo" aria-label="重做（Y）" disabled>↷ 重做</button>
+            <button type="button" class="btn btn-history" id="btn-reset" data-testid="btn-reset" aria-label="重开本关（R）">⟲ 重开本关</button>
+          </div>
+        </div>
+
+        <p class="hint">
+          键盘：<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 ·
+          <kbd>Z</kbd> 撤销 · <kbd>Y</kbd> 重做 · <kbd>R</kbd> 重开 · 触屏：在棋盘上向四个方向滑动 · 地址栏 <code>#L07</code> 可直接定位关卡
+        </p>
+      </section>
+
+      <aside class="side" aria-label="任务与关卡">
+        <section class="card">
+          <h2>任务单</h2>
+          <p class="brief">
+            把仓库里的<strong>全部箱子</strong>推到<strong>目标格</strong>上。只能推、不能拉；人物不能穿墙、穿箱。
+          </p>
+          <ul class="legend">
+            <li><span class="sw sw-floor" aria-hidden="true"></span>地板：正常行走</li>
+            <li><span class="sw sw-goal" aria-hidden="true"></span>目标格：箱子停上去才算入位</li>
+            <li><span class="sw sw-ice" aria-hidden="true"></span>冰面：箱 / 人进入后沿方向一路滑到被挡住</li>
+            <li><span class="sw sw-conv" aria-hidden="true"></span>传送带：回合结束时把站立的人带一格，可被箱 / 墙挡住</li>
+            <li><span class="sw sw-wall" aria-hidden="true"></span>墙：不可进入；角落与 2×2 实心块会触发红色死锁提示</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>关卡</h2>
+            <div class="pager">
+              <button type="button" class="btn btn-mini" id="btn-prev" data-testid="btn-prev">‹ 上一关</button>
+              <button type="button" class="btn btn-mini" id="btn-next" data-testid="btn-next">下一关 ›</button>
+            </div>
+          </div>
+          <ol class="level-list" id="level-list" data-testid="level-list"></ol>
+        </section>
+
+        <section class="card">
+          <h2>本地进度</h2>
+          <p class="progress-text" id="progress-text" data-testid="progress-text">已通关 0 / 12</p>
+          <p class="fine">进度只保存在本机 localStorage（键 <code>nightwarehouse:sokoban:v1</code>），不上传任何数据。</p>
+          <button type="button" class="btn btn-ghost" id="btn-clear-progress" data-testid="btn-clear-progress">清除本地记录</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>夜仓 Sokoban Expert · 原创关卡 / 图块 / 规则内核 · 运行时零第三方依赖 · Apache-2.0 + CC BY 4.0</span>
+    </footer>
+
+  </body>
+</html>

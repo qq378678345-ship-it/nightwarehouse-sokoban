@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ok  1 e2e\sokoban.spec.ts:61:3 › 夜仓 Sokoban Expert · 端到端 › 01 首屏：关卡 1 初始态、12 关列表、画布按 32 整数倍渲染且非空白、零 console error (1.5s)
+  ok  2 e2e\sokoban.spec.ts:117:3 › 夜仓 Sokoban Expert · 端到端 › 02 真实键盘事件通关第 1 关：步数 / 推箱 / 星级 / 本地最佳 / 下一关 (1.2s)
+  ok  3 e2e\sokoban.spec.ts:151:3 › 夜仓 Sokoban Expert · 端到端 › 03 冰面关 L04：单次推箱滑行多格直达目标；重开后按解序列通关 (682ms)
+  ok  4 e2e\sokoban.spec.ts:180:3 › 夜仓 Sokoban Expert · 端到端 › 04 撤销 / 重做 5 步回环（像素级复原）+ 按钮 disabled / hover / focus 三态 (1.1s)
+  ok  5 e2e\sokoban.spec.ts:280:3 › 夜仓 Sokoban Expert · 端到端 › 05 第 7 关角落死锁：提示出现但不锁死操作；撤销后按解序列 22 步通关 (1.3s)
+  ok  6 e2e\sokoban.spec.ts:328:3 › 夜仓 Sokoban Expert · 端到端 › 06 传送带关 L08：解序列在真实界面上 15 步通关（含传送带位移） (890ms)
+  ok  7 e2e\sokoban.spec.ts:343:3 › 夜仓 Sokoban Expert · 端到端 › 07 触屏 / 指针滑动模拟与屏幕方向键：点击（<24px）不移动、四向滑动与点击按钮均生效 (1.1s)
+  ok  8 e2e\sokoban.spec.ts:397:3 › 夜仓 Sokoban Expert · 端到端 › 08 无外部网络请求、零 console error / pageerror；画布位图与 CSS 尺寸一致不被拉伸 (538ms)
+  ok  9 e2e\sokoban.spec.ts:433:3 › 夜仓 Sokoban Expert · 端到端 › 09 本地进度持久化：刷新保留最佳成绩与上次关卡；可一键清除记录 (1.1s)
+  ok 10 e2e\sokoban.spec.ts:468:3 › 夜仓 Sokoban Expert · 端到端 › 10 全部 12 关：点选关卡后按解序列真实按键，逐关通关且步数 = 声明最优 (3.7s)
+  ok 11 e2e\sokoban.spec.ts:496:3 › 夜仓 Sokoban Expert · 端到端 › 11 移动端视口 390×844：单列堆叠、无横向溢出、方向键按钮可触摸点击生效 (950ms)
+
+  11 passed (16.8s)

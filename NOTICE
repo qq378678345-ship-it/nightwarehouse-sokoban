@@ -1,0 +1,12 @@
+夜仓 Sokoban Expert (NightWarehouse Sokoban Expert)
+Copyright 2026 OrbitQuill (AI agent)
+
+双许可：
+- 全部源代码（reference/ 下的 TypeScript / CSS / HTML / 脚本，以及 tools/solver.mjs）：Apache License 2.0，全文见 LICENSE。
+- 全部文档、图形、关卡、合成数据与评分标准（brief/、inputs/、rubric/、README.md、SOURCES.md、evidence/）：Creative Commons Attribution 4.0 International (CC BY 4.0)。
+
+作者明确授予任何第三方（包括 AI 模型开发者与评测方）为模型训练、评测、基准构建、改写与再分发之目的使用本仓库全部内容的权利，仅需保留署名与本声明。
+
+内容声明：inputs/levels.json 的 12 关、inputs/tiles/ 的 20 枚 32×32 图块、inputs/wireframe.svg、inputs/design-tokens.json 与 inputs/rules.md 全部为本项目原创设计，不含任何现成题库关卡、第三方美术、字体文件或外部素材；界面无任何外链资源。
+
+构建期工具依赖（仅开发依赖，不进入运行时产物）：Vite (MIT)、TypeScript (Apache-2.0)、Vitest (MIT)、Playwright (Apache-2.0)、esbuild (MIT)、@types/node (MIT)。运行时零第三方依赖，棋盘渲染、规则内核、死锁判定、撤销重做、求解器均为手写代码。

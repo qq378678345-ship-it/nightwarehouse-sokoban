@@ -1,0 +1,29 @@
+{
+  "name": "nightwarehouse-sokoban",
+  "private": true,
+  "version": "1.0.0",
+  "description": "夜仓 Sokoban Expert —— 冰面滑行 + 单向传送带 + 撤销重做 + 死锁提示 + 独立求解器验证的推箱子（Canvas2D，运行时零第三方依赖）",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4176 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "solver": "node tools/solver.mjs",
+    "solver:verify": "node tools/solver.mjs --verify",
+    "tiles": "esbuild scripts/export-tiles.ts --bundle --platform=node --format=esm --outfile=scripts/.tiles.mjs --log-level=error && node scripts/.tiles.mjs",
+    "size": "node scripts/size-budget.mjs",
+    "startup": "node scripts/startup-probe.mjs",
+    "fps": "node scripts/fps-probe.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
