@@ -191,7 +191,7 @@ node reference/tools/solver.mjs --level L07   # 单关
 | 持续帧率 | L07 死锁脉冲期间 180 帧：mean 8.42ms、p50 8.30、p95 8.60、max 25.00、**avgFps 118.7**（下限 55）；console / page error 0 | `reference/evidence/fps.txt` |
 | 对比度 | 令牌 26 组全部达标，最低 **5.02:1**（白字对绿色入位徽标），正文类最低 **6.56:1** | `reference/evidence/unit.txt` |
 | 截图证据 | `level01-initial` / `deadlock-L07` / `win-L07` / `win-L08` / `all-clear-L12` / `mobile-390-L01`（桌面 1280×900 fullPage，移动端 390×844） | `reference/evidence/screens/` |
-| 产物哈希 | 输入 25 个（含 20 枚图块、线框、规则、令牌、关卡、schema）+ dist 3 个 + 日志 7 个 + 截图 6 个 = **41** 个文件 SHA-256，`sha256sum -c` 41/41 OK | `reference/evidence/SHA256SUMS` |
+| 产物哈希 | 输入 25 个（含 20 枚图块、线框、规则、令牌、关卡、schema）+ dist 3 个 + 日志 7 个 + 截图 6 个 = **41** 个文件 SHA-256；在仓库根目录执行 `sha256sum -c reference/evidence/SHA256SUMS` 得 41/41 OK（路径相对仓库根目录） | `reference/evidence/SHA256SUMS` |
 
 ## 7. 验收自检（24 条）
 

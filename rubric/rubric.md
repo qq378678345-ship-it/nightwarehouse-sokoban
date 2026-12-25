@@ -41,7 +41,7 @@
 | Q-05 | 首屏可交互 < 1500ms：3 次冷载中位 262ms（runs 677 / 262 / 247ms，pageReadyAt 267.3ms），首屏标题为「L01 · 初夜入库」、最优步数 5、画布 576×576、色彩数 ≥ 20、页面文本无 NaN / Infinity / undefined；零 console error / pageerror / 失败请求 | 是 | `npm run preview`（另开终端）后 `npm run startup` | `evidence/startup.txt` |
 | Q-06 | 帧率与输入延迟：240 次真实 keydown 交替上下，input-to-next-frame p95 ≤ 33ms（实测 9.50ms，p50 9.00ms，max 79.90ms 为单帧系统抖动），步数核对 250 且推箱 0；死锁脉冲期间 180 帧平均帧率 ≥ 55fps（实测 118.7fps，p95 8.60ms）；零错误 | 是 | `npm run preview`（另开终端）后 `npm run fps` | `evidence/fps.txt` |
 | Q-07 | 端到端全绿与零外网：Playwright（msedge headless，1280×900）11 条全部通过；全程除本站静态资源外无任何 http(s) 请求，零 console error / pageerror；截图 6 张留存 | 是 | `npm run test:e2e` | `evidence/e2e.txt`、`evidence/screens/*.png` |
-| Q-08 | 可复现验证链：Vitest 10 个文件 139 条单测全部通过；`--verify --json` 输出每关扩展 / 剪枝 / 耗时与解序列；evidence 下全部日志可由 README 命令原样重放，并以 `SHA256SUMS` 固化输入、产物与证据哈希 | 是 | `npm test`；`sha256sum -c evidence/SHA256SUMS`（在 `reference/` 下执行） | `evidence/unit.txt`、`evidence/solver-report.json`、`evidence/SHA256SUMS` |
+| Q-08 | 可复现验证链：Vitest 10 个文件 139 条单测全部通过；`--verify --json` 输出每关扩展 / 剪枝 / 耗时与解序列；evidence 下全部日志可由 README 命令原样重放，并以 `SHA256SUMS`（路径相对仓库根目录）固化输入、产物与证据哈希 | 是 | `npm test`；在仓库根目录 `sha256sum -c reference/evidence/SHA256SUMS` | `evidence/unit.txt`、`evidence/solver-report.json`、`evidence/SHA256SUMS` |
 
 ## 使用说明
 

@@ -181,7 +181,7 @@ items:
 
   - id: Q-08
     category: quantitative
-    criterion: 可复现验证链：Vitest 10 个文件 139 条单测全部通过；`--verify --json` 输出每关扩展 / 剪枝 / 耗时与解序列；evidence 下全部日志可由 README 命令原样重放，并以 SHA256SUMS 固化输入、产物与证据哈希
+    criterion: 可复现验证链：Vitest 10 个文件 139 条单测全部通过；`--verify --json` 输出每关扩展 / 剪枝 / 耗时与解序列；evidence 下全部日志可由 README 命令原样重放，并以 SHA256SUMS（路径相对仓库根目录）固化输入、产物与证据哈希
     expected: true
-    check: npm test; sha256sum -c evidence/SHA256SUMS
+    check: npm test; (cd .. && sha256sum -c reference/evidence/SHA256SUMS)
     evidence: [evidence/unit.txt, evidence/solver-report.json, evidence/SHA256SUMS]
